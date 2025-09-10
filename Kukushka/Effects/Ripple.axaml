@@ -1,0 +1,20 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:effects="using:Kukushka.Effects">
+
+<Style Selector="effects|Ripple">
+
+    <Setter Property="Template">
+        <ControlTemplate TargetType="effects:Ripple">
+            <Grid>
+                <!-- User content -->
+                <ContentPresenter Content="{TemplateBinding Content}" />
+
+                <!-- Ripple overlay -->
+                <Canvas Name="PART_RippleCanvas"
+                        IsHitTestVisible="False"/>
+            </Grid>
+        </ControlTemplate>
+    </Setter>
+</Style>
+</Styles>

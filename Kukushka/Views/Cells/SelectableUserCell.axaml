@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:effects="clr-namespace:Kukushka.Effects"
+             mc:Ignorable="d" d:DesignWidth="84" d:DesignHeight="84"
+             x:Class="Kukushka.Views.Cells.SelectableUserCell"
+             x:Name="SelectableUser">
+    <effects:Ripple>
+        <Grid>
+                <Ellipse Fill="{DynamicResource PrimaryColor}" Stroke="{DynamicResource SecondaryColor}" StrokeThickness="2"/>
+                <TextBlock Foreground="{DynamicResource SecondaryColor}" Text="+" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Grid>
+        <effects:Ripple.Clip>
+            <EllipseGeometry Rect="{Binding Bounds, ElementName=SelectableUser}"/>
+        </effects:Ripple.Clip>
+    </effects:Ripple>
+</UserControl>
