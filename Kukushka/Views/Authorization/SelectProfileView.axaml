@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:assets="clr-namespace:Kukushka.Localization"
+             xmlns:cells="clr-namespace:Kukushka.Views.Authorization.Cells"
+             xmlns:vm="clr-namespace:Kukushka.ViewModels.Authorization"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             Background="{DynamicResource BackgroundColor}"
+             x:Class="Kukushka.Views.Authorization.SelectProfileView"
+             x:DataType="vm:SelectProfileViewModel">
+    <Design.DataContext>
+        <vm:SelectProfileViewModel/>
+    </Design.DataContext>
+    <Grid>
+        <TextBlock Text="{x:Static assets:Texts.WelcomeToTheKukushka}"
+                   FontSize="20"
+                   Foreground="{DynamicResource ForegroundColor}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   Margin="16"/>
+        
+        <StackPanel Spacing="20" VerticalAlignment="Center">
+            <TextBlock Text="Кто входит в сеть?"
+                       FontSize="20"
+                       Foreground="{DynamicResource ForegroundColor}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+            <StackPanel HorizontalAlignment="Center" Spacing="8" Orientation="Horizontal">
+                <cells:SelectableUserCell Command="{Binding CreateProfileCommand}" Width="84" Height="84"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

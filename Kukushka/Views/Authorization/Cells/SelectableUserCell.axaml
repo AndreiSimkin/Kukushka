@@ -4,9 +4,14 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:effects="clr-namespace:Kukushka.Effects"
              mc:Ignorable="d" d:DesignWidth="84" d:DesignHeight="84"
-             x:Class="Kukushka.Views.Cells.SelectableUserCell"
+             x:Class="Kukushka.Views.Authorization.Cells.SelectableUserCell"
              x:Name="SelectableUser">
     <effects:Ripple>
+        <Interaction.Behaviors>
+            <EventTriggerBehavior EventName="Tapped">
+                <InvokeCommandAction Command="{Binding Command, ElementName=SelectableUser}"/>
+            </EventTriggerBehavior>
+        </Interaction.Behaviors>
         <Grid>
                 <Ellipse Fill="{DynamicResource PrimaryColor}" Stroke="{DynamicResource SecondaryColor}" StrokeThickness="2"/>
                 <TextBlock Foreground="{DynamicResource SecondaryColor}" Text="+" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Center"/>

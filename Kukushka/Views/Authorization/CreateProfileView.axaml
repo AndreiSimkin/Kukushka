@@ -3,12 +3,12 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:assets="clr-namespace:Kukushka.Localization"
-             xmlns:cells="clr-namespace:Kukushka.Views.Cells"
+             xmlns:cells="clr-namespace:Kukushka.Views.Authorization.Cells"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              Background="{DynamicResource BackgroundColor}"
-             x:Class="Kukushka.Views.SelectProfileView">
+             x:Class="Kukushka.Views.Authorization.CreateProfileView">
     <Grid>
-        <TextBlock Text="{x:Static assets:Texts.WelcomeToTheKukushka}"
+        <TextBlock Text="Заполните данные профиля!"
                    FontSize="20"
                    Foreground="{DynamicResource ForegroundColor}"
                    HorizontalAlignment="Center"
@@ -16,14 +16,6 @@
                    Margin="16"/>
         
         <StackPanel Spacing="20" VerticalAlignment="Center">
-            <TextBlock Text="Кто входит в сеть?"
-                       FontSize="20"
-                       Foreground="{DynamicResource ForegroundColor}"
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"/>
-            <StackPanel HorizontalAlignment="Center" Spacing="8" Orientation="Horizontal">
-                <cells:SelectableUserCell Width="84" Height="84"/>
-            </StackPanel>
         </StackPanel>
     </Grid>
 </UserControl>

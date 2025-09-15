@@ -1,13 +1,13 @@
-﻿using System;
+using System;
+using Kukushka.ViewModels.Authorization;
+using ReactiveUI;
 
 namespace Kukushka.ViewModels;
 
-public class MainViewModel : ViewModelBase
+public class MainViewModel : BaseViewModel, IScreen
 {
-    public string Greeting { get; } = "Welcome to Avalonia!";
+    public RoutingState Router { get; } = new RoutingState();
 
-    public MainViewModel()
-    {
-        
-    }
+    public void NavigateTo(RoutableViewModel viewModel)
+        => Router.Navigate.Execute(viewModel);
 }

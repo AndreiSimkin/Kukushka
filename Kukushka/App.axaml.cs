@@ -1,10 +1,15 @@
 using System;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
 using Kukushka.ViewModels;
+using Kukushka.ViewModels.Authorization;
 using Kukushka.Views;
+using Kukushka.Views.Authorization;
+using Microsoft.Extensions.DependencyInjection;
+using ReactiveUI;
 
 namespace Kukushka;
 
@@ -16,21 +21,49 @@ public partial class App : Application
         SetTheme("Dark");
     }
 
+    private static IServiceProvider? _serviceProvider;
+    public static IServiceProvider ServiceProvider
+    => _serviceProvider!.CreateScope().ServiceProvider;
+
     public override void OnFrameworkInitializationCompleted()
     {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        var collection = new ServiceCollection();
+
+        collection.AddSingleton<RoutingState>();
+        
+        // ViewModels
+        collection.AddSingleton<MainViewModel>();
+        collection.AddTransient<MainWindowViewModel>();
+        collection.AddTransient<SelectProfileViewModel>();
+        collection.AddTransient<CreateProfileViewModel>();
+        
+        // Views
+        
+        collection.AddTransient<SelectProfileView>();
+        collection.AddTransient<CreateProfileView>();
+        
+        /////
+        collection.AddSingleton<IScreen>(f => f.GetRequiredService<MainViewModel>());
+        
+        // Creates a ServiceProvider containing services from the provided IServiceCollection
+        
+        _serviceProvider = collection.BuildServiceProvider();
+
+        var vm = ServiceProvider.GetRequiredService<MainViewModel>();
+        
+        vm.NavigateTo(_serviceProvider.GetRequiredService<SelectProfileViewModel>());
+        
+        switch (ApplicationLifetime)
         {
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = new MainViewModel()
-            };
-        }
-        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
-        {
-            singleViewPlatform.MainView = new SelectProfileView()
-            {
-               // DataContext = new MainViewModel()
-            };
+            case IClassicDesktopStyleApplicationLifetime desktop:
+                desktop.MainWindow = new MainWindow(vm);
+                break;
+            case ISingleViewApplicationLifetime singleViewPlatform:
+                singleViewPlatform.MainView = new MainView()
+                {
+                    DataContext = vm
+                };
+                break;
         }
 
         base.OnFrameworkInitializationCompleted();
