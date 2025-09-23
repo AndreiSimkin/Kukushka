@@ -3,21 +3,54 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:effects="clr-namespace:Kukushka.Effects"
-             mc:Ignorable="d" d:DesignWidth="84" d:DesignHeight="84"
+             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
+             xmlns:authorization="clr-namespace:Kukushka.ViewModels.Authorization"
+             xmlns:vm="clr-namespace:Kukushka.ViewModels.Authorization.Cells"
+             mc:Ignorable="d" d:DesignWidth="84"
+             d:Background="{DynamicResource BackgroundColor}"
              x:Class="Kukushka.Views.Authorization.Cells.SelectableUserCell"
-             x:Name="SelectableUser">
-    <effects:Ripple>
-        <Interaction.Behaviors>
-            <EventTriggerBehavior EventName="Tapped">
-                <InvokeCommandAction Command="{Binding Command, ElementName=SelectableUser}"/>
-            </EventTriggerBehavior>
-        </Interaction.Behaviors>
-        <Grid>
-                <Ellipse Fill="{DynamicResource PrimaryColor}" Stroke="{DynamicResource SecondaryColor}" StrokeThickness="2"/>
-                <TextBlock Foreground="{DynamicResource SecondaryColor}" Text="+" FontSize="28" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-        </Grid>
-        <effects:Ripple.Clip>
-            <EllipseGeometry Rect="{Binding Bounds, ElementName=SelectableUser}"/>
-        </effects:Ripple.Clip>
-    </effects:Ripple>
+             x:Name="SelectableUser"
+             x:DataType="vm:SelectableUserCellModel">
+            <Design.DataContext>
+                <authorization:CreateProfileViewModel/>
+            </Design.DataContext>
+    <StackPanel Spacing="4">
+        <effects:Ripple>
+            <Interaction.Behaviors>
+                <EventTriggerBehavior EventName="Tapped">
+                    <InvokeCommandAction 
+                        Command="{Binding Command, ElementName=SelectableUser}"
+                        CommandParameter="{Binding}"/>
+                </EventTriggerBehavior>
+            </Interaction.Behaviors>
+            <Grid Height="{Binding Width, ElementName=SelectableUserGrid}" x:Name="SelectableUserGrid">
+                    <Ellipse Fill="{DynamicResource PrimaryColor}" Stroke="{DynamicResource SecondaryColor}" StrokeThickness="2"/>
+                    <Image IsVisible="{Binding IsNew}"
+                           Source="{iconPacks:PackIconImage 
+                           Kind={x:Static iconPacks:PackIconMaterialDesignKind.Add}, 
+                           Brush={StaticResource BackgroundColor}}" 
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Width="24" />
+                    <Image IsVisible="{Binding !IsNew}"
+                           Source="{iconPacks:PackIconImage 
+                           Kind={x:Static iconPacks:PackIconMaterialDesignKind.Person}, 
+                           Brush={StaticResource BackgroundColor}}" 
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Width="24" />
+                    <Image IsVisible="{Binding !IsNew}"
+                           Source="{Binding ProfilePhoto}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           Stretch="UniformToFill"/>
+            </Grid>
+            <effects:Ripple.Clip>
+                <EllipseGeometry Rect="{Binding Bounds, ElementName=SelectableUserGrid}"/>
+            </effects:Ripple.Clip>
+        </effects:Ripple>
+        <TextBlock
+            Foreground="{DynamicResource ForegroundColor}"
+            HorizontalAlignment="Center" Text="{Binding UserName}"/>
+    </StackPanel>
 </UserControl>

@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:effects="clr-namespace:Kukushka.Effects"
+             xmlns:iconPacks="https://github.com/MahApps/IconPacks.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="84" d:DesignHeight="84"
+             x:Name="SelectableUser"
+             x:Class="Kukushka.Views.Common.Controls.ChooseUserPhotoCell">
+        <Grid x:Name="SelectableUserGrid">
+            <effects:Ripple Width="84" Height="84">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Tapped">
+                        <InvokeCommandAction Command="{Binding Command, ElementName=SelectableUser}"/>
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+                <Grid>
+                    <Ellipse Fill="{DynamicResource PrimaryColor}" Stroke="{DynamicResource SecondaryColor}" StrokeThickness="2"/>
+                    <Image Source="{iconPacks:PackIconImage 
+                        Kind={x:Static iconPacks:PackIconMaterialDesignKind.AddAPhoto}, 
+                        Brush={StaticResource BackgroundColor}}" 
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Width="24" />
+                    <Image Source="{Binding ProfilePhoto, ElementName=SelectableUser}" 
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch"
+                        Stretch="UniformToFill"/>
+                </Grid>
+                <effects:Ripple.Clip>
+                    <EllipseGeometry Rect="{Binding Bounds, ElementName=SelectableUserGrid}"/>
+                </effects:Ripple.Clip>
+            </effects:Ripple>
+        </Grid>
+</UserControl>

@@ -4,6 +4,7 @@ using Avalonia.Controls.Templates;
 using Avalonia.ReactiveUI;
 using Kukushka.ViewModels;
 using Kukushka.ViewModels.Authorization;
+using Kukushka.ViewModels.Base;
 using Kukushka.Views;
 using Kukushka.Views.Authorization;
 using Microsoft.Extensions.DependencyInjection;

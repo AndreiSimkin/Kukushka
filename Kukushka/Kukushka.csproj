@@ -23,11 +23,13 @@
         </PackageReference>
         <PackageReference Include="Avalonia.ReactiveUI"/>
         <PackageReference Include="Avalonia.Xaml.Behaviors" />
+        <PackageReference Include="IconPacks.Avalonia" />
+        <PackageReference Include="LiteDB.Async" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+        <PackageReference Include="sqlite-net-pcl" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Views\Common\" />
       <Folder Include="Views\Controls\" />
     </ItemGroup>
 
@@ -50,6 +52,10 @@
       </Compile>
       <Compile Update="Views\Authorization\CreateProfileView.axaml.cs">
         <DependentUpon>CreateProfileVIew.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="Views\Common\Cells\ChooseUserPhotoCell.axaml.cs">
+        <DependentUpon>SelectableUserCell.axaml</DependentUpon>
         <SubType>Code</SubType>
       </Compile>
     </ItemGroup>

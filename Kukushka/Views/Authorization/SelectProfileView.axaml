@@ -8,6 +8,7 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              Background="{DynamicResource BackgroundColor}"
              x:Class="Kukushka.Views.Authorization.SelectProfileView"
+             x:Name="SelectProfileRoot"
              x:DataType="vm:SelectProfileViewModel">
     <Design.DataContext>
         <vm:SelectProfileViewModel/>
@@ -19,16 +20,27 @@
                    HorizontalAlignment="Center"
                    VerticalAlignment="Top"
                    Margin="16"/>
-        
         <StackPanel Spacing="20" VerticalAlignment="Center">
             <TextBlock Text="Кто входит в сеть?"
                        FontSize="20"
                        Foreground="{DynamicResource ForegroundColor}"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"/>
-            <StackPanel HorizontalAlignment="Center" Spacing="8" Orientation="Horizontal">
-                <cells:SelectableUserCell Command="{Binding CreateProfileCommand}" Width="84" Height="84"/>
-            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Users}" 
+                          HorizontalAlignment="Center" >
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="8" Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <cells:SelectableUserCell 
+                            Command="{Binding DataContext.CreateProfileCommand,
+                            ElementName=SelectProfileRoot}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
         </StackPanel>
     </Grid>
 </UserControl>

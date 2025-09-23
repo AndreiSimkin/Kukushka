@@ -2,20 +2,32 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:assets="clr-namespace:Kukushka.Localization"
-             xmlns:cells="clr-namespace:Kukushka.Views.Authorization.Cells"
+             xmlns:vm="clr-namespace:Kukushka.ViewModels.Authorization"
+             xmlns:controls="clr-namespace:Kukushka.Views.Common.Controls"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              Background="{DynamicResource BackgroundColor}"
-             x:Class="Kukushka.Views.Authorization.CreateProfileView">
+             x:Class="Kukushka.Views.Authorization.CreateProfileView"
+             x:DataType="vm:CreateProfileViewModel">
+    <Design.DataContext>
+        <vm:CreateProfileViewModel/>
+    </Design.DataContext>
     <Grid>
         <TextBlock Text="Заполните данные профиля!"
                    FontSize="20"
+                   Background="{DynamicResource BackgroundColor}"
                    Foreground="{DynamicResource ForegroundColor}"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Top"
                    Margin="16"/>
-        
-        <StackPanel Spacing="20" VerticalAlignment="Center">
+        <StackPanel Width="200" VerticalAlignment="Center">
+            <controls:ChooseUserPhotoCell 
+                ProfilePhoto="{Binding ProfilePhoto}"
+                Command="{Binding SelectProfilePhotoCommand}" 
+                Margin="0, 10" Width="84" Height="84"/>
+            <TextBlock Padding="1,2" Foreground="{DynamicResource ForegroundColor}" Text="Отоброжаемое имя: "/>
+            <TextBox Watermark="Введите имя"
+                     Text="{Binding UserName}"/>
+            <Button Command="{Binding CreateProfileCommand}" HorizontalContentAlignment="Center" Margin="0, 10"  HorizontalAlignment="Stretch" Content="Создать профиль"/>
         </StackPanel>
     </Grid>
 </UserControl>

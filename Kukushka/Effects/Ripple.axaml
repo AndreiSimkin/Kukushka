@@ -8,7 +8,7 @@
         <ControlTemplate TargetType="effects:Ripple">
             <Grid>
                 <!-- User content -->
-                <ContentPresenter Content="{TemplateBinding Content}" />
+                <ContentPresenter Width="84" Height="84" Content="{TemplateBinding Content}" />
 
                 <!-- Ripple overlay -->
                 <Canvas Name="PART_RippleCanvas"

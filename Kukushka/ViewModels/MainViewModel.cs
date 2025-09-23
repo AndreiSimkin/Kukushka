@@ -1,13 +1,13 @@
 using System;
-using Kukushka.ViewModels.Authorization;
+using Kukushka.ViewModels.Base;
 using ReactiveUI;
 
 namespace Kukushka.ViewModels;
 
 public class MainViewModel : BaseViewModel, IScreen
 {
-    public RoutingState Router { get; } = new RoutingState();
+    public RoutingState Router { get; } = new();
 
-    public void NavigateTo(RoutableViewModel viewModel)
+    public void NavigateTo(IBaseRoutableViewModel viewModel)
         => Router.Navigate.Execute(viewModel);
 }

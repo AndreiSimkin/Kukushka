@@ -1,9 +1,9 @@
-﻿using System.Runtime.Versioning;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Browser;
 using Avalonia.ReactiveUI;
-using Kukushka;
+
+namespace Kukushka.Browser;
 
 internal sealed partial class Program
 {

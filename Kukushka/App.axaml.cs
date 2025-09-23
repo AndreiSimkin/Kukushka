@@ -1,15 +1,23 @@
 using System;
+using System.IO;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Markup.Xaml.Styling;
+using Kukushka.Data.Entities;
+using Kukushka.Data.Repositories;
+using Kukushka.Data.Repositories.Base;
+using Kukushka.Services;
 using Kukushka.ViewModels;
 using Kukushka.ViewModels.Authorization;
 using Kukushka.Views;
 using Kukushka.Views.Authorization;
+using LiteDB;
+using LiteDB.Async;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveUI;
+using SQLite;
 
 namespace Kukushka;
 
@@ -41,6 +49,22 @@ public partial class App : Application
         
         collection.AddTransient<SelectProfileView>();
         collection.AddTransient<CreateProfileView>();
+        
+        // Services
+        
+        collection.AddSingleton<IPhotoPicker, PhotoPicker>();
+        collection.AddSingleton<IWindowService, WindowService>();
+        
+        // DataBase
+        
+        collection.AddTransient<ISQLiteAsyncConnection, SQLiteAsyncConnection>(x
+            => new SQLiteAsyncConnection("data.db"));
+        
+        collection.AddTransient<ILiteDatabaseAsync, LiteDatabaseAsync>(x
+            => new LiteDatabaseAsync("files.db"));
+
+        collection.AddSingleton<IRepository<ProfileEntity>, ProfilesRepository>();
+        collection.AddSingleton<ImagesRepository>();
         
         /////
         collection.AddSingleton<IScreen>(f => f.GetRequiredService<MainViewModel>());
