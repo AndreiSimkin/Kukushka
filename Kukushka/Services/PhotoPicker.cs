@@ -20,7 +20,7 @@ public class PhotoPicker(IWindowService windowService) : IPhotoPicker
             new FilePickerOpenOptions()
             {
                 AllowMultiple = false,
-                FileTypeFilter = [FilePickerFileTypes.ImageJpg]
+                FileTypeFilter = [FilePickerFileTypes.ImageJpg, FilePickerFileTypes.ImagePng]
             });
 
         return result.FirstOrDefault();
